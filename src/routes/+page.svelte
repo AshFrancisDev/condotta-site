@@ -51,6 +51,8 @@
 <svelte:head>
 	<title>Condotta – Home</title>
 	<meta name="description" content="Welcome to Condotta." />
+	<!-- Tells Google the site's name (shown above the page title in search results). -->
+	{@html '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Condotta","url":"https://condotta.app/"}</script>'}
 	<!-- Without JavaScript nothing would reveal the hero image, so show it straight away. -->
 	<noscript>{@html '<style>.hero{background-image:var(--hero-bg)}</style>'}</noscript>
 </svelte:head>
