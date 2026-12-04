@@ -13,6 +13,15 @@ function toChanges(body) {
 	return lines.length ? lines : ['No release notes provided.'];
 }
 
+// What each download is, and how to spot its file in a release (names come from build settings in condotta-app's
+// package.json: Condotta-Setup-<v>.exe, Condotta-<v>-mac-arm64.dmg, Condotta-<v>-mac-x64.dmg, Condotta-<v>-linux-x86_64.AppImage).
+const PLATFORMS = [
+	{ id: 'windows', os: 'windows', label: 'Windows', detail: 'Windows 10 or later', match: (n) => n.endsWith('.exe') },
+	{ id: 'mac-arm64', os: 'mac', label: 'Mac with Apple chip', detail: 'M1 or later · macOS 12 or later', match: (n) => n.endsWith('-arm64.dmg') },
+	{ id: 'mac-x64', os: 'mac', label: 'Mac with Intel processor', detail: 'macOS 12 or later', match: (n) => n.endsWith('-x64.dmg') },
+	{ id: 'linux', os: 'linux', label: 'Linux', detail: 'AppImage · 64-bit (x86_64)', match: (n) => n.endsWith('.appimage') }
+];
+
 function formatSize(bytes) {
 	return bytes ? `${(bytes / 1024 / 1024).toFixed(0)} MB` : '';
 }
@@ -40,16 +49,19 @@ export async function load({ fetch }) {
 	// Newest first, in case the API order ever changes.
 	releases.sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
 	const newest = releases[0];
-	const installer = newest.assets.find((a) => a.name.toLowerCase().endsWith('.exe'));
-	if (!installer) throw new Error(`Release ${newest.tag_name} has no .exe installer`);
+	// One download per platform. The Windows installer is required (it has always been there); the Mac and Linux
+	// files come from the "Build Mac and Linux" workflow in condotta-app and are listed only when the release has them.
+	const find = (test) => newest.assets.find((a) => test(a.name.toLowerCase()));
+	const downloads = PLATFORMS.map((p) => ({ ...p, asset: find(p.match) }))
+		.filter((p) => p.asset)
+		.map(({ match, asset, ...p }) => ({ ...p, url: asset.browser_download_url, size: formatSize(asset.size) }));
+	if (!downloads.some((d) => d.id === 'windows')) throw new Error(`Release ${newest.tag_name} has no .exe installer`);
 
 	return {
 		latest: {
 			version: newest.tag_name.replace(/^v/, ''),
 			date: newest.published_at.slice(0, 10),
-			url: installer.browser_download_url,
-			platform: 'Windows 10 or later',
-			size: formatSize(installer.size)
+			downloads
 		},
 		changelog: releases.map((r) => ({
 			version: r.tag_name.replace(/^v/, ''),
