@@ -21,7 +21,7 @@
 		{ path: '', label: 'Home' },
 		{ path: '/about', label: 'About' },
 		{ path: '/features', label: 'Features' },
-		{ path: '/Condotta-User-Guide.pdf', label: 'Docs' },
+		{ path: '/Condotta-User-Guide.pdf', label: 'Docs', target: '_blank' },
 		{ path: '/pricing', label: 'Pricing' },
 		{ path: '/download', label: 'Download' }
 	];
@@ -63,6 +63,7 @@
 						href="{base}{link.path || '/'}"
 						class:active={isActive(link.path)}
 						aria-current={isActive(link.path) ? 'page' : undefined}
+						target="{link.target}"
 					>
 						{link.label}
 					</a>
