@@ -21,6 +21,7 @@
 		{ path: '', label: 'Home' },
 		{ path: '/about', label: 'About' },
 		{ path: '/features', label: 'Features' },
+		{ path: '/Condotta-User-Guide.pdf', label: 'Docs' },
 		{ path: '/pricing', label: 'Pricing' },
 		{ path: '/download', label: 'Download' }
 	];
