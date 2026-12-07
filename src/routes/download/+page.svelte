@@ -119,11 +119,8 @@
 				v{release.version}
 				<time datetime={release.date}>{release.date}</time>
 			</h3>
-			<ul>
-				{#each release.changes as change}
-					<li>{change}</li>
-				{/each}
-			</ul>
+			<!-- Rendered by GitHub from the release's markdown at build time (see +page.server.js). -->
+			<div class="notes">{@html release.notes}</div>
 		</article>
 	{/each}
 </div>
@@ -222,8 +219,52 @@
 		font-weight: 400;
 		color: var(--muted);
 	}
-	article ul {
-		margin: 0;
+	/* The notes HTML isn't part of this component's markup, so its styles need :global(). */
+	.notes :global(:first-child) {
+		margin-top: 0;
+	}
+	.notes :global(:last-child) {
+		margin-bottom: 0;
+	}
+	.notes :global(p) {
+		margin: 0 0 0.75rem;
+		line-height: 1.6;
+	}
+	.notes :global(:is(h4, h5, h6)) {
+		margin: 1.25rem 0 0.5rem;
+		font-size: 1.05rem;
+	}
+	.notes :global(:is(ul, ol)) {
+		margin: 0 0 0.75rem;
 		padding-left: 1.25rem;
+	}
+	.notes :global(li + li) {
+		margin-top: 0.25rem;
+	}
+	.notes :global(code) {
+		font-size: 0.9em;
+		padding: 0.1em 0.35em;
+		background: var(--border);
+		border-radius: 0.25rem;
+	}
+	.notes :global(pre) {
+		overflow-x: auto;
+		padding: 0.75rem 1rem;
+		background: var(--border);
+		border-radius: 0.5rem;
+	}
+	.notes :global(pre code) {
+		padding: 0;
+		background: none;
+	}
+	.notes :global(img) {
+		max-width: 100%;
+		height: auto;
+	}
+	.notes :global(blockquote) {
+		margin: 0 0 0.75rem;
+		padding-left: 1rem;
+		border-left: 3px solid var(--border);
+		color: var(--muted);
 	}
 </style>

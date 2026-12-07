@@ -4,13 +4,14 @@ const REPO = 'AshFrancisDev/condotta-releases';
 
 export const prerender = true;
 
-/** Turn a release's markdown notes into a plain list of bullet lines. */
-function toChanges(body) {
-	const lines = (body ?? '')
-		.split(/\r?\n/)
-		.map((line) => line.replace(/^\s*([-*+]|\d+\.)\s+/, '').replace(/^#+\s*/, '').trim())
-		.filter(Boolean);
-	return lines.length ? lines : ['No release notes provided.'];
+/**
+ * A release's notes as HTML, rendered (and sanitised) by GitHub itself, so they look as they do on the release page.
+ * Headings are moved down three levels (## becomes h5) so they sit below each release's own <h3> title.
+ */
+function toNotesHtml(bodyHtml) {
+	const html = (bodyHtml ?? '').trim();
+	if (!html) return '<p>No release notes provided.</p>';
+	return html.replace(/<(\/?)h([1-6])\b/g, (_, slash, level) => `<${slash}h${Math.min(Number(level) + 3, 6)}`);
 }
 
 // What each download is, and how to spot its file in a release (names come from build settings in condotta-app's
@@ -28,7 +29,8 @@ function formatSize(bytes) {
 
 export async function load({ fetch }) {
 	const url = `https://api.github.com/repos/${REPO}/releases?per_page=30`;
-	const headers = { Accept: 'application/vnd.github+json' };
+	// The "html" media type makes GitHub include each release's notes as rendered HTML (body_html).
+	const headers = { Accept: 'application/vnd.github.html+json' };
 
 	// The deploy workflow passes a token to avoid GitHub's low anonymous rate limit.
 	let res = await fetch(url, {
@@ -66,7 +68,7 @@ export async function load({ fetch }) {
 		changelog: releases.map((r) => ({
 			version: r.tag_name.replace(/^v/, ''),
 			date: r.published_at.slice(0, 10),
-			changes: toChanges(r.body)
+			notes: toNotesHtml(r.body_html)
 		}))
 	};
 }
