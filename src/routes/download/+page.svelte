@@ -103,10 +103,17 @@
 {#if latest.downloads.some((d) => d.os === 'linux') && (os === 'linux' || os === null)}
 	<div class="install">
 		<h3>Running Condotta on Linux</h3>
+		{#if latest.downloads.some((d) => d.id === 'linux-deb')}
+			<p>
+				<b>Chromebook, Debian or Ubuntu:</b> download the <b>.deb</b>, then double-click it in your file manager (on a Chromebook,
+				in the Files app) and choose Install, or run <code>sudo apt install ./Condotta-*.deb</code> in the Linux terminal.
+				To update later, download the new .deb the same way; your data is kept.
+			</p>
+		{/if}
 		<p>
-			The AppImage is the whole app in one file. Make it runnable (right-click &gt; Properties &gt; <b>Allow executing as a
-			program</b>, or <code>chmod +x Condotta-*.AppImage</code>), then double-click it. Some distributions need
-			<code>libfuse2</code> installed first. Condotta updates itself on Linux.
+			<b>AppImage:</b> the whole app in one file. Make it runnable (right-click &gt; Properties &gt; <b>Allow executing as a
+			program</b>, or <code>chmod +x Condotta-*.AppImage</code>), then double-click it. It needs <code>libfuse2</code>
+			installed (a Chromebook's Linux environment usually can't run AppImages: use the .deb). An AppImage updates itself.
 		</p>
 	</div>
 {/if}

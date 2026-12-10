@@ -15,12 +15,13 @@ function toNotesHtml(bodyHtml) {
 }
 
 // What each download is, and how to spot its file in a release (names come from build settings in condotta-app's
-// package.json: Condotta-Setup-<v>.exe, Condotta-<v>-mac-arm64.dmg, Condotta-<v>-mac-x64.dmg, Condotta-<v>-linux-x86_64.AppImage).
+// package.json: Condotta-Setup-<v>.exe, Condotta-<v>-mac-arm64.dmg, Condotta-<v>-mac-x64.dmg, Condotta-<v>-linux-amd64.deb, Condotta-<v>-linux-x86_64.AppImage).
 const PLATFORMS = [
 	{ id: 'windows', os: 'windows', label: 'Windows', detail: 'Windows 10 or later', match: (n) => n.endsWith('.exe') },
 	{ id: 'mac-arm64', os: 'mac', label: 'Mac with Apple chip', detail: 'M1 or later · macOS 12 or later', match: (n) => n.endsWith('-arm64.dmg') },
 	{ id: 'mac-x64', os: 'mac', label: 'Mac with Intel processor', detail: 'macOS 12 or later', match: (n) => n.endsWith('-x64.dmg') },
-	{ id: 'linux', os: 'linux', label: 'Linux', detail: 'AppImage · 64-bit (x86_64)', match: (n) => n.endsWith('.appimage') }
+	{ id: 'linux-deb', os: 'linux', label: 'Linux (.deb)', detail: 'Debian, Ubuntu, Chromebook · 64-bit (x86_64)', match: (n) => n.endsWith('.deb') },
+	{ id: 'linux', os: 'linux', label: 'Linux (AppImage)', detail: '64-bit (x86_64) · updates itself', match: (n) => n.endsWith('.appimage') }
 ];
 
 function formatSize(bytes) {
