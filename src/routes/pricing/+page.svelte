@@ -15,7 +15,7 @@
 			name: 'Pro',
 			price: '£7.99',
 			period: 'per month',
-			features: ['All Core features', 'Unlimited Clients', 'Unlimited Projects'],
+			features: ['All Core features', 'Unlimited Clients', 'Unlimited Projects', 'Charts, presenter view and templates', 'Note reminders and tasks', 'One-click bookings'],
 			link: 'https://polar.sh/checkout/polar_c_Fa0b9jKztLIfmBkjv7sNgxLAtuvMSvFDHTz1i0OthuT',
 			featured: true
 		},
@@ -39,12 +39,19 @@
 		{ feature: 'Kanban Board', values: [false, true, true] },
 		{ feature: 'Freelancer Stopwatch', values: [true, true, true] },
 		{ feature: 'Freelancer Countdown', values: [false, true, true] },
-		{ feature: 'Freelancer Countdown', values: [false, true, true] },
 		{ feature: 'Link Timers to Invoices', values: [false, true, true] },
 		{ feature: 'Customise Invoice Templates', values: [false, true, true] },
 		{ feature: 'Documents from Templates', values: ['5', 'Unlimited', 'Unlimited'] },
 		{ feature: 'Custom Document Templates', values: [false, true, true] },
 		{ feature: 'Online calendar subscriptions (Google, Outlook, iCloud)', values: [false, true, true] },
+		{ feature: 'Meeting types on your booking page', values: ['1', 'Unlimited', 'Unlimited'] },
+		{ feature: 'One-click booking requests and automatic availability', values: [false, true, true] },
+		{ feature: 'Spreadsheet charts, Summarise and actions', values: [false, true, true] },
+		{ feature: 'Presenter view for slide shows', values: [false, true, true] },
+		{ feature: 'Presentation templates and Condotta data on slides', values: [false, true, true] },
+		{ feature: 'Reminders on notes (in the app or by email)', values: [false, true, true] },
+		{ feature: 'Make a task from a note', values: [false, true, true] },
+		{ feature: 'Keep several documents open in the sidebar', values: [false, true, true] },
 		{ feature: 'One-off payment, own it forever', values: [false, false, true] }
 	];
 </script>
